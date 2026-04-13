@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeAI Scholar - Debugger</title>
+    <!-- Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- CodeMirror for robust Code Editor UI -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/dracula.min.css">
+    
+    <!-- Local CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                </div>
+                <h1>Code<span>AI</span> Scholar</h1>
+            </div>
+        </header>
+
+        <main class="main-workspace">
+            <section class="editor-section glass-panel">
+                <div class="panel-header">
+                    <h2>
+                        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                        Editor
+                    </h2>
+                    <select id="languageSelect" class="glass-select">
+                        <option value="python">Python</option>
+                        <option value="javascript">JavaScript</option>
+                        <option value="java">Java</option>
+                        <option value="cpp">C++</option>
+                    </select>
+                </div>
+                <div class="editor-container">
+                    <textarea id="codeEditor"></textarea>
+                </div>
+                <div class="panel-footer">
+                    <button id="analyzeBtn" class="primary-btn pulse-glow">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h4l3-9 5 18 3-9h5"></path></svg>
+                        Analyze Code
+                    </button>
+                </div>
+            </section>
+
+            <section class="results-section glass-panel">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="analysis">Analysis</button>
+                    <button class="tab-btn" data-tab="corrected">Corrected Code</button>
+                    <button class="tab-btn" data-tab="explanation">Detailed Explanation</button>
+                </div>
+                
+                <div class="tab-content-container">
+                    <!-- Empty State -->
+                    <div id="emptyState" class="empty-state active">
+                        <div class="empty-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        </div>
+                        <h3>Code Inspector Ready</h3>
+                        <p>Write your code on the left and click 'Analyze Code' to detect bugs, get a flawless rewrite, and dive into exactly how it was fixed.</p>
+                    </div>
+
+                    <!-- Loading State -->
+                    <div id="loadingState" class="loading-state">
+                        <div class="spinner"></div>
+                        <p>The AI is examining your logic...</p>
+                    </div>
+
+                    <!-- Output States -->
+                    <div id="analysis" class="tab-pane">
+                        <div class="markdown-body" id="analysisContent"></div>
+                    </div>
+
+                    <div id="corrected" class="tab-pane">
+                        <div class="code-result">
+                            <button id="copyBtn" class="icon-btn" title="Copy fixed code">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            </button>
+                            <textarea id="resultEditor"></textarea>
+                        </div>
+                    </div>
+
+                    <div id="explanation" class="tab-pane">
+                        <div class="markdown-body" id="explanationContent"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Settings UI Removed for Deployment -->
+
+    <!-- External Libs -->
+    <!-- CodeMirror JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/javascript/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/clike/clike.min.js"></script>
+    
+    <!-- Marked.js for parsing Markdown from AI into HTML -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    
+    <!-- Local JS -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
